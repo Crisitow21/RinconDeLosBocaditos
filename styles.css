@@ -1,0 +1,914 @@
+:root {
+  /* Paleta de colores rosado y vainilla */
+  --primary-pink: #E91E63;        /* Rosa principal */
+  --warm-pink: #F8BBD9;           /* Rosa cálido */
+  --soft-pink: #FCE4EC;           /* Rosa suave */
+  --vanilla: #FFF8E1;             /* Vainilla */
+  --warm-vanilla: #FFF3E0;        /* Vainilla cálida */
+  --deep-pink: #C2185B;           /* Rosa profundo */
+  --light-pink: #F8BBD9;          /* Rosa claro */
+  --text-dark: #4A148C;           /* Texto oscuro */
+  --text-light: #AD1457;          /* Texto claro */
+  --bg-primary: #FFF8E1;          /* Fondo principal */
+  --bg-secondary: #FFF3E0;        /* Fondo secundario */
+  --accent-coral: #FF7043;        /* Coral acento */
+  --shadow-soft: 0 4px 15px rgba(233, 30, 99, 0.1);
+  --shadow-medium: 0 8px 25px rgba(233, 30, 99, 0.15);
+  --shadow-strong: 0 12px 35px rgba(233, 30, 99, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Ubuntu, Cantarell, 'Noto Sans', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: min(1100px, 92%);
+  margin-inline: auto;
+}
+
+/* Header */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 248, 225, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid var(--primary-pink);
+  box-shadow: var(--shadow-soft);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.brand-logo {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary-pink), var(--deep-pink));
+  display: grid;
+  place-items: center;
+  color: var(--vanilla);
+  font-weight: 800;
+  font-size: 1.2rem;
+  box-shadow: var(--shadow-medium);
+}
+
+.brand h1 {
+  font-size: 1.3rem;
+  margin: 0;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.brand small {
+  display: block;
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+.menu {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+/* Hide mobile menu toggle on desktop by default; it is shown in the mobile media query */
+.menu-toggle {
+  display: none;
+}
+
+.menu a {
+  padding: 0.7rem 1.2rem;
+  border-radius: 15px;
+  font-weight: 500;
+  color: var(--text-dark);
+  transition: all 0.3s ease;
+}
+
+.menu a:hover {
+  background: var(--warm-vanilla);
+  color: var(--deep-pink);
+  transform: translateY(-2px);
+}
+
+.cta {
+  background: linear-gradient(135deg, var(--primary-pink), var(--accent-coral));
+  color: var(--vanilla);
+  font-weight: 700;
+  border-radius: 15px;
+  padding: 0.7rem 1.2rem;
+  box-shadow: var(--shadow-medium);
+  transition: all 0.3s ease;
+}
+
+.cta:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-strong);
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(135deg, var(--bg-primary) 0%, var(--warm-vanilla) 100%);
+  padding: 4rem 0;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+  opacity: 0.1;
+  z-index: -1;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--warm-vanilla);
+  border: 2px solid var(--primary-pink);
+  padding: 0.5rem 1rem;
+  border-radius: 25px;
+  color: var(--deep-pink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-soft);
+}
+
+.title {
+  font-size: clamp(2rem, 4vw + 1rem, 3.5rem);
+  line-height: 1.1;
+  margin: 1rem 0 1.5rem;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.subtitle {
+  color: var(--text-light);
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+.hero-card {
+  background: var(--cream);
+  border: 2px solid var(--primary-gold);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-strong);
+}
+
+.hero-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.hero-list div {
+  background: var(--warm-cream);
+  border: 2px solid var(--light-brown);
+  border-radius: 15px;
+  padding: 1.2rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.hero-list strong {
+  color: var(--deep-brown);
+  font-size: 1rem;
+}
+
+.hero-list p {
+  margin: 0.3rem 0 0;
+  color: var(--text-light);
+}
+
+/* Sections */
+section {
+  padding: 4rem 0;
+  border-top: 1px solid var(--light-brown);
+}
+
+.sec-title {
+  font-size: 2rem;
+  margin: 0 0 2rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  text-align: center;
+  position: relative;
+}
+
+.sec-title::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary-gold), var(--accent-orange));
+  border-radius: 2px;
+}
+
+.grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+/* Menú */
+.cards {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.card {
+  background: var(--cream);
+  border: 2px solid var(--light-brown);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-medium);
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-strong);
+  border-color: var(--primary-gold);
+}
+
+.card img {
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 1.5rem;
+}
+
+.card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+  color: var(--text-dark);
+  font-weight: 700;
+}
+
+.card p {
+  margin: 0.3rem 0;
+}
+
+.price {
+  color: var(--primary-gold);
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.tag {
+  display: inline-block;
+  background: var(--warm-cream);
+  border: 1px solid var(--primary-gold);
+  color: var(--deep-brown);
+  padding: 0.3rem 0.8rem;
+  border-radius: 15px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-right: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Horarios & contacto */
+.two {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.panel {
+  background: var(--cream);
+  border: 2px solid var(--light-brown);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: var(--shadow-medium);
+}
+
+.panel h3 {
+  margin-top: 0;
+  color: var(--text-dark);
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 0;
+  border-bottom: 1px dashed var(--light-brown);
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.row span {
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+.row strong {
+  color: var(--deep-brown);
+  font-weight: 700;
+}
+
+/* Mapa */
+.map {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid var(--light-brown);
+  box-shadow: var(--shadow-medium);
+  min-height: 400px;
+}
+
+/* Footer */
+footer {
+  background: var(--deep-brown);
+  color: var(--cream);
+  padding: 3rem 0 2rem;
+}
+
+.foot-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2rem;
+}
+
+.foot-grid .brand {
+  margin-bottom: 1rem;
+}
+
+.foot-grid .brand h1 {
+  color: var(--cream);
+}
+
+.foot-grid .brand small {
+  color: var(--light-brown);
+}
+
+.social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  background: var(--warm-brown);
+  margin-right: 0.8rem;
+  color: var(--cream);
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+}
+
+.social a:hover {
+  background: var(--primary-gold);
+  color: var(--deep-brown);
+  transform: translateY(-2px);
+}
+
+.copy {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--light-brown);
+}
+
+/* WhatsApp Floating */
+.wa {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  background: #25D366;
+  color: #0e2616;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  box-shadow: var(--shadow-strong);
+  /* Keep on top of other UI (menu, gallery nav, scroll button) */
+  z-index: 9999;
+  transition: all 0.3s ease;
+}
+
+.wa:hover {
+  transform: translateY(-3px) scale(1.1);
+  box-shadow: 0 15px 40px rgba(37, 211, 102, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 880px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .foot-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  /* Hide desktop menu and show mobile toggle */
+  .menu {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: transparent;
+    border: 2px solid rgba(0,0,0,0.06);
+    border-radius: 10px;
+    cursor: pointer;
+    position: relative;
+    z-index: 55;
+  }
+
+  .menu-toggle .hamburger,
+  .menu-toggle .hamburger::before,
+  .menu-toggle .hamburger::after {
+    content: '';
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--text-dark);
+    border-radius: 2px;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+
+  .menu-toggle .hamburger::before {
+    transform: translateY(-7px);
+  }
+
+  .menu-toggle .hamburger::after {
+    transform: translateY(5px);
+  }
+
+  /* Mobile menu panel */
+  nav.menu.mobile-open {
+    display: flex;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 16px;
+    background: var(--bg-primary);
+    border: 2px solid rgba(0,0,0,0.06);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+    border-radius: 12px;
+    padding: 0.75rem;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 200px;
+    animation: menuIn 180ms ease;
+  }
+
+  @keyframes menuIn {
+    from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  nav.menu.mobile-open a {
+    padding: 0.7rem 1rem;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  nav.menu.mobile-open a.whatsapp-btn {
+    padding: 0.5rem 0.9rem;
+  }
+  
+  .hero {
+    padding: 2rem 0;
+  }
+  
+  section {
+    padding: 2.5rem 0;
+  }
+}
+
+/* Galería horizontal con efecto crossover */
+.gallery-container {
+  position: relative;
+  /* hide overflow to prevent horizontal scrolling on small screens */
+  overflow: hidden;
+  padding: 2rem 0;
+  margin: 2rem 0;
+  width: 100%;
+}
+
+.gallery-slider {
+  display: flex;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  gap: 1rem;
+  /* keep ample side padding on desktop but make slider fill the container */
+  padding: 0 80px;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+}
+
+.gallery-item {
+  flex: 0 0 calc(25% - 15px);
+  height: 200px;
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+  transition: all 0.3s ease;
+  opacity: 1;
+  transform: scale(1);
+  margin: 0 5px;
+}
+
+.gallery-item.active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 2;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+.gallery-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--primary-pink);
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+}
+
+.gallery-nav .material-icons {
+  color: var(--vanilla) !important;
+  font-size: 1.8rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  line-height: 1;
+}
+
+.gallery-nav:hover {
+  background: var(--deep-pink);
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 6px 20px rgba(233, 30, 99, 0.4);
+}
+
+.gallery-nav:hover .material-icons {
+  color: var(--vanilla) !important;
+  transform: scale(1.1);
+}
+
+.gallery-nav.prev {
+  left: 20px;
+}
+
+.gallery-nav.next {
+  right: 20px;
+}
+
+.gallery-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.gallery-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--light-pink);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.gallery-dot.active {
+  background: var(--primary-pink);
+  transform: scale(1.2);
+}
+
+/* Botones de WhatsApp */
+.whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #25D366;
+  color: white;
+  padding: 0.7rem 1.2rem;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+}
+
+.whatsapp-btn:hover {
+  background: #128C7E;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+  color: white;
+}
+
+.whatsapp-btn i {
+  font-size: 1.1rem;
+  margin-right: 0.5rem;
+}
+
+/* Botón de teléfono */
+.phone-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--primary-pink);
+  color: var(--vanilla);
+  padding: 0.7rem 1.2rem;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+}
+
+.phone-btn:hover {
+  background: var(--deep-pink);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(233, 30, 99, 0.4);
+  color: var(--vanilla);
+}
+
+.phone-btn i {
+  font-size: 1.1rem;
+  margin-right: 0.5rem;
+}
+
+/* Modal para imágenes */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(5px);
+}
+
+.modal-content {
+  position: relative;
+  margin: auto;
+  padding: 0;
+  width: 90%;
+  max-width: 800px;
+  top: 50%;
+  transform: translateY(-50%);
+  animation: modalZoom 0.3s ease;
+}
+
+@keyframes modalZoom {
+  from { transform: translateY(-50%) scale(0.7); opacity: 0; }
+  to { transform: translateY(-50%) scale(1); opacity: 1; }
+}
+
+.modal-content img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.modal-close {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  color: white;
+  font-size: 35px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 1001;
+  transition: color 0.3s ease;
+}
+
+.modal-close:hover {
+  color: var(--primary-pink);
+}
+
+.modal-caption {
+  text-align: center;
+  color: white;
+  padding: 15px;
+  font-size: 1.1rem;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 0 0 10px 10px;
+}
+
+/* Hacer las imágenes de la galería clickeables */
+.gallery-item {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.gallery-item:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 25px rgba(233, 30, 99, 0.2);
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: 95%;
+  }
+  
+  .hero-list {
+    grid-template-columns: 1fr;
+  }
+  
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  
+  .gallery-item {
+    flex: 0 0 calc(50% - 10px);
+    height: 160px;
+  }
+  
+  .gallery-nav {
+    width: 40px;
+    height: 40px;
+    font-size: 1.1rem;
+  }
+  
+  .gallery-nav .material-icons {
+    font-size: 1.4rem;
+    color: var(--vanilla) !important;
+  }
+  
+  .gallery-nav.prev {
+    left: 10px;
+  }
+  
+  .gallery-nav.next {
+    right: 10px;
+  }
+  
+  .gallery-container {
+    padding: 2rem 0;
+  }
+
+  /* Reduce gallery slider padding on very small screens */
+  .gallery-slider {
+    padding: 0 12px;
+  }
+}
+
+@media (max-width: 880px) {
+  /* Reduce gallery side padding on tablet/phone breakpoint to avoid overflow */
+  .gallery-slider {
+    padding: 0 20px;
+  }
+}
+
+/* Estilos para las tarjetas de promoci�n */
+.promo-card {
+  border: 2px solid var(--primary-pink);
+  position: relative;
+  overflow: visible; /* Para que el badge sobresalga si es necesario */
+}
+
+.promo-badge {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  background: var(--primary-pink);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow-medium);
+  z-index: 10;
+  transform: rotate(5deg);
+}
+
+.promo-img {
+  aspect-ratio: 3/4 !important; /* Formato vertical tipo flyer */
+  object-fit: cover;
+}
+
+.price-large {
+  font-size: 2rem;
+  color: var(--primary-pink);
+  font-weight: 800;
+  margin: 0.5rem 0;
+}
+
+.combo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+}
+
+.combo-list li {
+  margin-bottom: 0.3rem;
+  padding-left: 1.2rem;
+  position: relative;
+}
+
+.combo-list li::before {
+  content: '?';
+  color: var(--primary-pink);
+  position: absolute;
+  left: 0;
+  font-weight: bold;
+}
+
+.combo-group {
+  margin-top: 1rem;
+  border-top: 1px dashed var(--light-brown);
+  padding-top: 0.5rem;
+}
+
+.combo-group strong {
+  display: block;
+  color: var(--deep-brown);
+  margin-bottom: 0.3rem;
+}
+
+.combo-list.compact li {
+  margin-bottom: 0.1rem;
+  font-size: 0.85rem;
+}
+
